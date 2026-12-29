@@ -126,7 +126,18 @@ addEventListener("pointerup", () => { if (drag) drag.down = false; strip.classLi
 $("v-close").onclick = () => viewer.close(); viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
 viewer.addEventListener("close", () => { big.pause(); runClips(); });
 
+/* ---------- the cartoon me: eyes follow the pointer, a tap makes him hop ---------- */
+const avatar = $("avatar"), pupils = avatar.querySelectorAll(".av-pupil");
+addEventListener("pointermove", (e) => {
+  if (still) return;
+  const b = avatar.getBoundingClientRect(); if (b.top > innerHeight || b.bottom < 0) return;
+  const x = e.clientX - (b.left + b.width * 0.47), y = e.clientY - (b.top + b.height * 0.41), d = Math.hypot(x, y) || 1, r = Math.min(1, d / 160);
+  pupils.forEach((p) => p.setAttribute("transform", `translate(${(x / d) * 8 * r} ${(y / d) * 5 * r})`));
+}, { passive: true });
+avatar.addEventListener("click", () => { if (!still) avatar.classList.add("hey"); });
+avatar.addEventListener("animationend", (e) => { if (e.animationName === "hop") avatar.classList.remove("hey"); });
+
 /* ---------- pause everything ---------- */
 $("motion").onclick = () => { still = !still; label(); if (still) { talk.pause(); big.pause(); caption.classList.add("full"); caption.textContent = said(ASK[current][0]); } else answer(current); runClips(); };
-function label() { $("motion").textContent = still ? "Play" : "Pause"; $("motion").setAttribute("aria-label", still ? "Play all motion" : "Pause all motion"); $("motion").setAttribute("aria-pressed", still); }
+function label() { document.documentElement.classList.toggle("still", still); $("motion").textContent = still ? "Play" : "Pause"; $("motion").setAttribute("aria-label", still ? "Play all motion" : "Pause all motion"); $("motion").setAttribute("aria-pressed", still); }
 label(); answer(0); turnDial(); requestAnimationFrame(tick);
