@@ -126,18 +126,52 @@ addEventListener("pointerup", () => { if (drag) drag.down = false; strip.classLi
 $("v-close").onclick = () => viewer.close(); viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
 viewer.addEventListener("close", () => { big.pause(); runClips(); });
 
-/* ---------- the cartoon me: eyes follow the pointer, a tap makes him hop ---------- */
-const avatar = $("avatar"), pupils = avatar.querySelectorAll(".av-pupil");
+/* ---------- the little guy: hops, flips, dances and waves on a loop ---------- */
+const avatar = $("avatar"), part = (n) => $("c-" + n), rig = Object.fromEntries(["all", "shadow", "sparks", "legL", "legR", "armL", "armR", "head", "open", "shut", "fringe"].map((n) => [n, part(n)]));
+const wave = (x) => Math.sin(x * Math.PI * 2), ease = (p) => p * p * (3 - 2 * p), clamp = (v) => Math.max(0, Math.min(1, v));
+/* A jump: crouch, fly, land soft. up is 0 to 1, squash is positive when he is pressed down. */
+function leap(p) {
+  const air = clamp((p - 0.2) / 0.58), up = 4 * air * (1 - air);
+  const squash = p < 0.2 ? wave(p / 0.4) * 0.17 : p > 0.78 ? Math.sin(((p - 0.78) / 0.22) * Math.PI) * 0.2 : -0.08 * Math.abs(1 - 2 * air);
+  return { up, air, squash };
+}
+const hop = (from, to) => (p) => { const j = leap(p), side = Math.sign(to - from); return { x: from + (to - from) * ease(j.air), y: j.up * 95, squash: j.squash, turn: side * j.up * 9, armL: 15 + j.up * 80, armR: 15 + j.up * 80, legL: j.up * 26, legR: j.up * 26, happy: j.up > 0.35, head: -side * j.up * 6 }; };
+const MOVES = [
+  [0.72, hop(0, -105)], [0.72, hop(-105, 0)], [0.72, hop(0, 105)], [0.72, hop(105, 0)],
+  [1.15, (p) => { const j = leap(p); return { x: 0, y: j.up * 190, squash: j.squash * 1.3, spin: -360 * ease(j.air), armL: 15 + j.up * 60, armR: 15 + j.up * 60, legL: j.up * 34, legR: j.up * 34, happy: j.up > 0.1 }; }],
+  [1.5, (p) => { const pop = Math.sin(clamp(p * 4) * Math.PI / 2); return { x: 0, y: Math.abs(wave(p * 1.5)) * 16, squash: 0, armL: 98 * pop + wave(p * 3) * 12, armR: 98 * pop - wave(p * 3) * 12, happy: true, sparks: p, head: wave(p * 1.5) * 5 }; }],
+  [2.2, (p) => { const b = wave(p * 4), k = Math.abs(b); return { x: b * 24, y: k * 14, squash: 0.06 - k * 0.08, turn: b * 7, armL: 55 + b * 48, armR: 55 - b * 48, legL: Math.max(0, b) * 20, legR: Math.max(0, -b) * 20, head: -b * 10 }; }],
+  [1.9, (p) => { const on = Math.sin(clamp(Math.min(p, 1 - p) * 6) * Math.PI / 2); return { x: 0, y: 0, squash: wave(p * 2) * 0.02, armL: 8, armR: 8 + on * (86 + wave(p * 4) * 18), head: on * 8, turn: on * -2 }; }],
+];
+function pose({ x = 0, y = 0, squash = 0, turn = 0, spin = 0, armL = 8, armR = 8, legL = 0, legR = 0, head = 0, happy = false, sparks = 0 }, blink) {
+  const set = (n, v) => rig[n].setAttribute("transform", v);
+  set("all", `translate(${300 + x} ${600 - y}) rotate(${turn}) rotate(${spin} 0 -210) scale(${1 + squash * 0.8} ${1 - squash})`);
+  const arm = (a, side) => { const long = 1 + 0.45 * ease(clamp((a - 30) / 50)); return `translate(${side * 52} -172) rotate(${-side * a}) scale(${long}) translate(${-side * 52} 172)`; };
+  set("armL", arm(armL, -1)); set("armR", arm(armR, 1)); set("legL", `rotate(${legL} -27 -92)`); set("legR", `rotate(${-legR} 27 -92)`);
+  set("head", `rotate(${head} 0 -205)`); set("fringe", `translate(0 ${squash * 26})`);
+  rig.shadow.setAttribute("cx", 300 + x); rig.shadow.setAttribute("rx", 96 - y * 0.26); rig.shadow.setAttribute("opacity", 0.3 - y * 0.0009);
+  const shut = happy || blink; rig.open.style.opacity = shut ? 0 : 1; rig.shut.style.opacity = shut ? 1 : 0;
+  [...rig.sparks.children].forEach((s, i) => { const a = (-160 + i * 28) * Math.PI / 180, r = 170 + ease(clamp(sparks * 1.6)) * 120; s.style.opacity = sparks ? Math.sin(sparks * Math.PI) : 0; s.setAttribute("transform", `translate(${300 + Math.cos(a) * r} ${370 + Math.sin(a) * r}) rotate(${sparks * 180}) scale(${0.7 + sparks})`); });
+}
+const REST = { armL: 8, armR: 95, head: 6 };
+let move = 0, moveAt = 0, guySeen = false, flipNext = false;
+function dance(t) {
+  requestAnimationFrame(dance);
+  if (still || !guySeen) { moveAt = 0; return; }
+  if (!moveAt) moveAt = t;
+  while (t - moveAt >= MOVES[move][0] * 1000) { moveAt += MOVES[move][0] * 1000; move = flipNext ? 4 : (move + 1) % MOVES.length; flipNext = false; }
+  pose(MOVES[move][1]((t - moveAt) / 1000 / MOVES[move][0]), t % 3100 < 130);
+}
+new IntersectionObserver(([e]) => (guySeen = e.isIntersecting)).observe(avatar);
+avatar.addEventListener("click", () => (flipNext = true));
 addEventListener("pointermove", (e) => {
-  if (still) return;
-  const b = avatar.getBoundingClientRect(); if (b.top > innerHeight || b.bottom < 0) return;
-  const x = e.clientX - (b.left + b.width * 0.47), y = e.clientY - (b.top + b.height * 0.41), d = Math.hypot(x, y) || 1, r = Math.min(1, d / 160);
-  pupils.forEach((p) => p.setAttribute("transform", `translate(${(x / d) * 8 * r} ${(y / d) * 5 * r})`));
+  if (still || !guySeen) return;
+  const b = avatar.getBoundingClientRect(), x = e.clientX - (b.left + b.width / 2), y = e.clientY - (b.top + b.height / 2), d = Math.hypot(x, y) || 1;
+  rig.open.firstElementChild.setAttribute("transform", `translate(${(x / d) * 7} ${(y / d) * 5})`);
 }, { passive: true });
-avatar.addEventListener("click", () => { if (!still) avatar.classList.add("hey"); });
-avatar.addEventListener("animationend", (e) => { if (e.animationName === "hop") avatar.classList.remove("hey"); });
+pose(REST); requestAnimationFrame(dance);
 
 /* ---------- pause everything ---------- */
 $("motion").onclick = () => { still = !still; label(); if (still) { talk.pause(); big.pause(); caption.classList.add("full"); caption.textContent = said(ASK[current][0]); } else answer(current); runClips(); };
-function label() { document.documentElement.classList.toggle("still", still); $("motion").textContent = still ? "Play" : "Pause"; $("motion").setAttribute("aria-label", still ? "Play all motion" : "Pause all motion"); $("motion").setAttribute("aria-pressed", still); }
+function label() { document.documentElement.classList.toggle("still", still); if (still) pose(REST); $("motion").textContent = still ? "Play" : "Pause"; $("motion").setAttribute("aria-label", still ? "Play all motion" : "Pause all motion"); $("motion").setAttribute("aria-pressed", still); }
 label(); answer(0); turnDial(); requestAnimationFrame(tick);

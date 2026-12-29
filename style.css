@@ -110,16 +110,7 @@ fieldset input{position:absolute;opacity:0}
 .mail{display:inline-block;padding:18px 36px 20px;border-radius:99px;background:var(--amber);color:var(--ink);font-size:24px;font-weight:700;text-decoration:none;transition:rotate .2s}.mail:hover{rotate:-2deg;background:var(--paper)}
 .contact .links{display:flex;gap:24px;margin-bottom:0;font-size:19px}
 #avatar{display:block;width:100%;max-width:540px;height:auto;justify-self:end;overflow:visible;cursor:pointer}
-.av-lids{opacity:0;animation:lids 4.6s infinite}.av-eyes{animation:eyes 4.6s infinite}
-.av-arm{transform-origin:410px 560px;animation:arm 3.6s ease-in-out infinite}.av-hand{transform-origin:472px 392px;animation:wave 3.6s ease-in-out infinite}
-.av-head{transform-origin:264px 430px;animation:nod 5.2s ease-in-out infinite}.av-brows{animation:brows 5.2s ease-in-out infinite}.av-body{transform-origin:264px 640px;animation:breathe 3.6s ease-in-out infinite}
-#avatar.hey{animation:hop .6s cubic-bezier(.3,1.6,.5,1)}
-.still #avatar,.still #avatar *{animation:none}
-@keyframes lids{0%,94%,100%{opacity:0}95%,98%{opacity:1}}@keyframes eyes{0%,94%,100%{opacity:1}95%,98%{opacity:0}}
-@keyframes arm{0%,60%,100%{rotate:0deg}15%,45%{rotate:4deg}30%{rotate:-2deg}}
-@keyframes wave{0%,60%,100%{rotate:0deg}10%,30%,50%{rotate:17deg}20%,40%{rotate:-15deg}}
-@keyframes nod{0%,100%{rotate:-2deg}50%{rotate:2.5deg}}@keyframes brows{0%,55%,75%,100%{translate:0 0}62%,68%{translate:0 -8px}}@keyframes breathe{50%{scale:1 1.012}}
-@keyframes hop{40%{translate:0 -36px}}
+#avatar{-webkit-tap-highlight-color:transparent}#c-open g{transition:transform .12s}
 
 dialog{width:min(92vw,820px);max-height:92svh;margin:auto;padding:0;border:0;border-radius:32px;background:var(--paper);color:var(--ink);overflow:auto}dialog::backdrop{background:rgb(9 9 11/.86)}
 dialog[open]{display:grid;grid-template-columns:auto 1fr}dialog video{display:block;height:min(80svh,680px);aspect-ratio:9/16}dialog div{padding:32px;align-self:center}dialog h2{font-size:clamp(28px,3.4vw,44px)}dialog p{margin:16px 0 24px;font-size:19px}
