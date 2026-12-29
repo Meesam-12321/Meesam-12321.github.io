@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch an agent do the job | Meesam Imran</title>
+<meta name="description" content="A one-minute demo. Watch an AI agent do a routine job, catch something odd, and wait for your OK.">
+<meta name="theme-color" content="#0C5CAB">
+<meta property="og:title" content="Watch an agent do the job">
+<meta property="og:description" content="A one-minute demo by Meesam Imran, AI engineer.">
+<meta property="og:image" content="https://meesam-12321.github.io/media/card.jpg">
+<link rel="canonical" href="https://meesam-12321.github.io/demo/">
+<link rel="icon" href="../media/portrait.jpg">
+<link rel="preload" href="../fonts/plex-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="demo.css?v=1">
+</head>
+<body>
+<header><a href="../"><img src="../media/portrait.jpg" alt="" width="40" height="40">Meesam Imran</a><a class="hi" href="mailto:meesamimran1042@gmail.com">Say hi</a></header>
+<main>
+  <h1 id="title">Watch an agent do the job</h1>
+  <p class="lead">I'm Meesam, and I build these. Pick a job, watch it work, then decide what happens.</p>
+  <div class="jobs" id="jobs" role="group" aria-label="Pick a job"></div>
+  <div class="desk">
+    <section class="in" aria-labelledby="in-h"><h2 id="in-h">What came in</h2><div id="in"></div></section>
+    <section class="work" aria-labelledby="work-h"><h2 id="work-h">What the agent does</h2><ol id="steps" aria-live="polite"></ol></section>
+    <section class="out" id="out" aria-labelledby="out-h"><h2 id="out-h">Waiting for you</h2><p id="draft"></p><div id="choice"><button id="yes" type="button">Approve</button><button id="no" type="button">Send it back</button></div><p id="after" aria-live="polite"></p></section>
+  </div>
+  <p class="note">This is a simulation with made-up data. The result below is from my real work.</p>
+  <section class="real"><p id="proof"></p><div><a class="mail" id="mail" href="mailto:meesamimran1042@gmail.com">Tell me the job you'd hand over</a><a href="../">More about me</a></div></section>
+</main>
+<noscript><p class="note">This demo needs JavaScript. You can see my work at meesam-12321.github.io.</p></noscript>
+<script src="demo.js?v=1"></script>
+</body>
+</html>
