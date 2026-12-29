@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meesam Imran, AI Engineer</title>
+<meta name="description" content="I build AI agents that take on whole jobs, and I explain AI on camera. Projects, videos and a few real bugs to catch.">
+<meta name="theme-color" content="#09090b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Meesam Imran, AI Engineer">
+<meta property="og:description" content="I build AI agents that take on whole jobs, and I explain AI on camera.">
+<meta property="og:url" content="https://meesam-12321.github.io/">
+<meta property="og:image" content="https://meesam-12321.github.io/media/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/portrait.jpg">
+<link rel="preload" href="fonts/plex-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar">
+  <a class="brand" href="#top"><img src="media/portrait.jpg" alt="" width="32" height="32">Meesam Imran</a>
+  <nav aria-label="Page">
+    <a href="#videos">Videos</a><a href="#work">Work</a><a href="#bugs">Catch the bug</a><a href="#path">Path</a>
+  </nav>
+  <button id="motion" class="btn quiet" type="button" aria-pressed="false">Pause motion</button>
+  <a class="btn" href="#contact">Contact</a>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="intro">
+    <h1>I'm Meesam. I build AI agents that finish the whole job.</h1>
+    <p class="lead">I'm an AI and full-stack engineer working remotely with teams in the US, Canada and Kuwait. I also explain AI on camera, which is what I'm doing right here.</p>
+    <div class="row"><a class="btn" href="#work">See my work</a><a class="btn quiet" href="#videos">Watch the videos</a></div>
+  </div>
+  <div class="face">
+    <canvas id="dots" width="720" height="960" role="img" aria-label="Meesam speaking to the camera, drawn in moving dots"></canvas>
+    <video id="me" src="media/me.mp4" poster="media/me.jpg" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+    <button id="reveal" class="btn quiet" type="button" aria-pressed="false">Show the real me</button>
+  </div>
+</section>
+
+<section id="videos" class="videos">
+  <div class="head">
+    <h2>I explain AI in about a minute</h2>
+    <p>Drag to spin. Click a video to bring it closer. Everything here plays without sound.</p>
+  </div>
+  <div class="stage" id="stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Meesam's videos. Use the left and right arrow keys to turn it.">
+    <div class="ring" id="ring"></div>
+  </div>
+  <div class="deck">
+    <button class="btn quiet" id="prev" type="button" aria-label="Previous video">&larr;</button>
+    <div class="now" aria-live="polite"><strong id="now-title"></strong><span id="now-text"></span></div>
+    <button class="btn quiet" id="next" type="button" aria-label="Next video">&rarr;</button>
+  </div>
+  <p class="center"><a href="https://www.instagram.com/meesam.ai/">Watch with sound on Instagram, @meesam.ai</a></p>
+</section>
+
+<section id="work">
+  <div class="head"><h2>What the agents did</h2><p>Pick a project to see the result and how the work moves through it.</p></div>
+  <div class="work">
+    <div class="list" role="tablist" aria-label="Projects" aria-orientation="vertical" id="projects"></div>
+    <div class="panel" role="tabpanel" id="project" tabindex="0"></div>
+  </div>
+</section>
+
+<section id="bugs">
+  <div class="head"><h2>Can you catch the bug?</h2><p>These really happened in systems I built. Nothing crashed and no error appeared, which is what made them dangerous.</p></div>
+  <div class="panel game" id="game"></div>
+</section>
+
+<section id="path">
+  <div class="about">
+    <img src="media/portrait.jpg" width="560" height="560" alt="Portrait of Meesam Imran" loading="lazy">
+    <div>
+      <h2>How I got here</h2>
+      <p>I studied computer science at Namal University in Pakistan and have worked remotely from the start. When nobody sees you at a desk, trust comes from the work: clear updates, short demos and things that hold up after launch.</p>
+      <p>I use Claude Code to move fast. I write the brief and the rules, then test the result until I believe it.</p>
+    </div>
+  </div>
+  <ol class="path">
+    <li><span>Jun 2026 to now</span><div><h3>Agentic AI Engineer, MyZone AI</h3><p>Agent fleets for law firms, accounting practices and local businesses, with people approving what matters.</p></div></li>
+    <li><span>Dec 2025 to May 2026</span><div><h3>Forward Deployed AI Engineer, Diyar United</h3><p>Led the team behind 11 agents for procurement, HR and tender evaluation, used by clients including Kuwait Oil Company.</p></div></li>
+    <li><span>Jun to Sep 2025</span><div><h3>AI Full Stack Engineer, Phunware</h3><p>Voice agents for healthcare providers that handle many calls at once.</p></div></li>
+    <li><span>Jun 2023 to Sep 2025</span><div><h3>Software Engineer, EZ MD</h3><p>A staffing platform covering leads, screening, contracts, invoicing and hours.</p></div></li>
+  </ol>
+  <div class="facts">
+    <div><h3>I work with</h3><p>Python, FastAPI, TypeScript, React, Next.js, Node.js, LangGraph, RAG, PostgreSQL and pgvector, LiveKit, Twilio, Google Cloud, AWS, Docker</p></div>
+    <div><h3>Awards</h3><p>Winner of the Codex 2.0 inter-university hackathon, runner-up at Codex, and best project for a RISC-V cluster computer</p></div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>What should an agent take off your plate?</h2>
+  <p>Tell me about one job your team repeats every week. I'll tell you how I'd hand it over, and what a person should still check.</p>
+  <div class="row"><a class="btn" href="mailto:meesamimran1042@gmail.com">Email me</a><a class="btn quiet" href="https://www.linkedin.com/in/meesam-imran-9b2780235">LinkedIn</a><a class="btn quiet" href="https://github.com/Meesam-12321">GitHub</a><a class="btn quiet" href="https://www.instagram.com/meesam.ai/">Instagram</a></div>
+</section>
+</main>
+
+<dialog id="viewer" aria-labelledby="v-title">
+  <video id="v-video" muted loop playsinline></video>
+  <div><h2 id="v-title"></h2><p id="v-text"></p><a class="btn" href="https://www.instagram.com/meesam.ai/">Watch with sound</a> <button class="btn quiet" id="v-close" type="button">Close</button></div>
+</dialog>
+<noscript><p class="center">The videos, projects and game need JavaScript. You can still email me at meesamimran1042@gmail.com.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
